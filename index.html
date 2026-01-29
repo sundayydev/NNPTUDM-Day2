@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Store Interface</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --bg-color: #f3f4f6;
+            --card-bg: #ffffff;
+            --text-main: #1f2937;
+            --text-light: #6b7280;
+            --accent-color: #ef4444;
+            --radius: 12px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.5;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--card-bg);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1rem 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-icons i {
+            font-size: 1.2rem;
+            margin-left: 20px;
+            cursor: pointer;
+            color: var(--text-main);
+            transition: var(--transition);
+        }
+
+        .nav-icons i:hover {
+            color: var(--primary-color);
+        }
+
+        /* Filter Section */
+        .filters {
+            margin: 40px 0 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            border: 1px solid #e5e7eb;
+            background: var(--card-bg);
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 30px;
+            padding-bottom: 50px;
+        }
+
+        /* Product Card */
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .card-image-container {
+            position: relative;
+            width: 100%;
+            padding-top: 75%;
+            /* Aspect Ratio 4:3 */
+            overflow: hidden;
+            background-color: #e5e7eb;
+        }
+
+        .card-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .card:hover .card-img {
+            transform: scale(1.05);
+        }
+
+        .badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--text-main);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-content {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-main);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .card-desc {
+            font-size: 0.875rem;
+            color: var(--text-light);
+            margin-bottom: 16px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            height: 40px;
+            /* Cố định chiều cao mô tả */
+        }
+
+        .card-footer {
+            margin-top: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .add-cart-btn {
+            background-color: var(--text-main);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .add-cart-btn:hover {
+            background-color: var(--primary-color);
+            transform: rotate(15deg);
+        }
+
+        /* Footer */
+        footer {
+            background-color: white;
+            padding: 40px 0;
+            text-align: center;
+            color: var(--text-light);
+            margin-top: auto;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .product-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container navbar">
+            <div class="logo">
+                <i class="fa-solid fa-cube"></i> ESTORE
+            </div>
+            <div class="nav-icons">
+                <i class="fa-solid fa-magnifying-glass" title="Tìm kiếm"></i>
+                <i class="fa-regular fa-heart" title="Yêu thích"></i>
+                <i class="fa-solid fa-cart-shopping" title="Giỏ hàng"></i>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="filters" id="filter-container">
+            <button class="filter-btn active" onclick="filterProducts('all')">Tất cả</button>
+        </div>
+
+        <div class="product-grid" id="product-container">
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 EStore Design. Created using HTML CSS JS.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Biến lưu trữ dữ liệu sản phẩm
+        let rawData = [];
+
+        const productContainer = document.getElementById('product-container');
+        const filterContainer = document.getElementById('filter-container');
+
+        // Hàm tải dữ liệu từ db.json
+        async function loadData() {
+            try {
+                // Hiển thị trạng thái đang tải
+                productContainer.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: #888;">Đang tải dữ liệu...</p>';
+
+                const response = await fetch('db.json');
+
+                if (!response.ok) {
+                    throw new Error('Không thể tải dữ liệu');
+                }
+
+                rawData = await response.json();
+
+                // Khởi chạy sau khi tải dữ liệu thành công
+                createFilters();
+                renderProducts(rawData);
+
+            } catch (error) {
+                console.error('Lỗi khi tải dữ liệu:', error);
+                productContainer.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: #ef4444;">Không thể tải dữ liệu sản phẩm. Vui lòng thử lại sau.</p>';
+            }
+        }
+
+        // Hàm render sản phẩm
+        function renderProducts(products) {
+            productContainer.innerHTML = '';
+
+            if (products.length === 0) {
+                productContainer.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: #888;">Không tìm thấy sản phẩm nào.</p>';
+                return;
+            }
+
+            products.forEach(product => {
+                // Xử lý ảnh (nếu ảnh lỗi hoặc không có ảnh, dùng placeholder)
+                let imageUrl = 'https://placehold.co/600x400?text=No+Image';
+
+                if (product.images && Array.isArray(product.images) && product.images.length > 0) {
+                    imageUrl = product.images[0];
+
+                    // Clean up URL strings if needed (some APIs return strings with brackets)
+                    if (typeof imageUrl === 'string' && imageUrl.startsWith('["')) {
+                        try {
+                            imageUrl = JSON.parse(imageUrl)[0];
+                        } catch (e) {
+                            imageUrl = 'https://placehold.co/600x400?text=No+Image';
+                        }
+                    }
+                }
+
+                // HTML Template cho thẻ sản phẩm
+                const cardHTML = `
+                    <div class="card">
+                        <div class="card-image-container">
+                            <span class="badge">${product.category.name}</span>
+                            <img src="${imageUrl}" 
+                                 alt="${product.title}" 
+                                 class="card-img" 
+                                 onerror="this.src='https://placehold.co/600x400?text=No+Image'">
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title" title="${product.title}">${product.title}</h3>
+                            <p class="card-desc">${product.description || 'Không có mô tả chi tiết.'}</p>
+                            <div class="card-footer">
+                                <span class="price">$${product.price}</span>
+                                <button class="add-cart-btn" onclick="alert('Đã thêm ${product.title} vào giỏ!')">
+                                    <i class="fa-solid fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                productContainer.innerHTML += cardHTML;
+            });
+        }
+
+        // Hàm tạo bộ lọc danh mục động
+        function createFilters() {
+            // Xóa tất cả filter cũ trừ nút "Tất cả" (nếu có)
+            filterContainer.innerHTML = '';
+
+            // Lấy danh sách category duy nhất
+            const categories = ['all', ...new Set(rawData.map(p => p.category.name))];
+
+            categories.forEach(cat => {
+                // Bỏ qua category rỗng nếu có
+                if (!cat) return;
+
+                const btn = document.createElement('button');
+                btn.className = 'filter-btn';
+                btn.textContent = cat === 'all' ? 'Tất cả' : cat;
+
+                if (cat === 'all') btn.classList.add('active');
+
+                btn.onclick = () => {
+                    // Xử lý active class
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    filterProducts(cat);
+                };
+                filterContainer.appendChild(btn);
+            });
+        }
+
+        // Hàm lọc sản phẩm
+        function filterProducts(categoryName) {
+            if (categoryName === 'all') {
+                renderProducts(rawData);
+            } else {
+                const filtered = rawData.filter(p => p.category.name === categoryName);
+                renderProducts(filtered);
+            }
+        }
+
+        // Khởi chạy khi trang được tải
+        loadData();
+
+    </script>
+</body>
+
+</html>
